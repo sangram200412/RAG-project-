@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.vscode/
+faiss_index/
+data/*
+!data/sample.txt

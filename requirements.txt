@@ -1,0 +1,15 @@
+python-dotenv
+langchain
+langchain-classic
+langchain-community
+langchain-core
+langchain-text-splitters
+langchain-google-genai
+langchain-huggingface
+sentence-transformers
+faiss-cpu
+streamlit
+fastapi
+uvicorn
+python-multipart
+pypdf

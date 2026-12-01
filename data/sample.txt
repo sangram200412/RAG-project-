@@ -1,0 +1,7 @@
+Artificial Intelligence (AI) refers to systems or machines that mimic human intelligence to perform tasks and can iteratively improve themselves based on the information they collect.
+
+A specific branch of AI is Generative AI. Generative AI is a type of artificial intelligence technology that broadly describes machine learning systems capable of generating text, images, code, or other types of content in response to prompts provided by a user.
+
+Retrieval-Augmented Generation (RAG) is an AI framework for improving the quality of LLM-generated responses by grounding the model on external sources of knowledge to supplement the LLM's internal representation of information.
+
+By using RAG, companies can provide their internal data to an LLM so that it can answer domain-specific questions securely and accurately without Hallucination.

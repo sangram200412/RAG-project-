@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RAG Chat</title>
+  <link rel="stylesheet" href="/assets/styles.css?v=6" />
+  <script src="/assets/app.js?v=5" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Chat workspace">
+      <div class="sidebar-top">
+        <div class="wordmark"><span class="brand-icon" aria-hidden="true">✦</span> RAG Chat</div>
+        <button class="icon-button close-sidebar" id="close-sidebar" type="button" aria-label="Close sidebar">×</button>
+      </div>
+      <button class="new-chat" id="new-chat" type="button"><span aria-hidden="true">+</span> New chat</button>
+      <section class="history">
+        <h2>Chats</h2>
+        <div class="chat-list" id="chat-list"></div>
+      </section>
+      <section class="docs">
+        <div class="docs-head">
+          <h2>Knowledge base</h2>
+          <button class="text-button" id="rebuild" type="button">Rebuild</button>
+        </div>
+        <p class="status-line" id="kb-status" role="status">Loading documents…</p>
+        <ul class="doc-list" id="doc-list"></ul>
+        <label class="upload" id="drop-zone">
+          <input id="file-input" type="file" accept=".pdf,.txt,.md,.csv" multiple />
+          <span><span aria-hidden="true">↑</span> Upload or drop files</span>
+          <small>PDF, TXT, MD, CSV</small>
+        </label>
+      </section>
+    </aside>
+    <button class="scrim" id="scrim" type="button" aria-label="Close sidebar"></button>
+
+    <main class="chat">
+      <header class="topbar">
+        <button class="icon-button" id="open-sidebar" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open sidebar">☰</button>
+        <div class="page-title">Workspace <span aria-hidden="true">/</span> <strong id="active-title">New chat</strong></div>
+        <div class="top-actions">
+          <span class="model" id="model-label"></span>
+          <button class="icon-button" id="theme" type="button" aria-label="Switch to dark theme">☾</button>
+        </div>
+      </header>
+
+      <section class="thread" id="thread" aria-label="Conversation">
+        <div class="empty" id="empty">
+          <img class="hero-image"
+            src="https://www.nextiva.com/cdn-cgi/image/width=1300,height=732,fit=cover,gravity=auto,format=auto/blog/wp-content/uploads/sites/10/2026/10/Conversational-vs.-Agentic-AI-in-Customer-Support.webp?resize=1024,577"
+            alt="Customer Support: Conversational vs. Agentic AI" width="1300" height="732"
+            decoding="async" referrerpolicy="no-referrer" />
+          <h1>What are you looking for?</h1>
+          <p id="empty-copy"></p>
+          <div class="suggestions">
+            <button type="button" data-prompt="Summarize the main points in my documents."><span aria-hidden="true">≡</span> Summarize key points <b aria-hidden="true">↗</b></button>
+            <button type="button" data-prompt="Which dates and deadlines are mentioned in my documents?"><span aria-hidden="true">◷</span> Find dates and deadlines <b aria-hidden="true">↗</b></button>
+            <button type="button" data-prompt="What topics or themes appear across my documents?"><span aria-hidden="true">⌘</span> Explore common themes <b aria-hidden="true">↗</b></button>
+          </div>
+        </div>
+      </section>
+
+      <div class="composer-area">
+        <form class="composer" id="composer">
+          <textarea id="input" rows="1" aria-label="Message" maxlength="4000"></textarea>
+          <div class="composer-actions">
+            <div class="mode-row" role="group" aria-label="Answer mode">
+              <button class="mode" id="mode-flexible" type="button">Flexible</button>
+              <button class="mode" id="mode-docs" type="button">Documents only</button>
+            </div>
+            <button class="send" id="send" type="submit" aria-label="Send message">↑</button>
+            <button class="stop" id="stop" type="button" hidden>Stop</button>
+          </div>
+        </form>
+        <p class="footnote" id="footnote"></p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
